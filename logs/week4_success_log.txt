@@ -1,0 +1,15 @@
+status: 200
+step 1 tool_call  read_file  ok True  messages 1 -> 3
+status: 200
+step 2 final  messages 3  stop: no tool_calls
+reply: 已讀取 `notes.txt`，成功，內容是：
+
+> 這是我的筆記
+
+**第二次（抓取 https://example.com）的動作沒有執行**，因為前置條件是「讀不到 notes.txt」才需要 fallback；而這次讀取成功（回傳 `ok: true`），所以依你的指示流程就直接停在第一步。
+
+**兩者（若觸發）的差別：**
+
+| | `notes.txt`（本地檔案） | `https://example.com`（HTTP 抓取） |
+|---|---|---|
+| 取得方式 | 從工作
