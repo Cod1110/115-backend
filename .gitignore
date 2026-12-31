@@ -1,3 +1,4 @@
 .env
-notes.txt
+/notes.txt
 week4-site/
+__pycache__/
