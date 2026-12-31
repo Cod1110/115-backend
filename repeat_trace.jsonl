@@ -1,0 +1,8 @@
+{"step": 0, "event": "case", "name": "same_file_repeated"}
+{"step": 1, "event": "tool", "tool": "read_file", "call_id": "call_1", "ok": true, "preview": false, "error": null}
+{"step": 2, "event": "tool", "tool": "read_file", "call_id": "call_2", "ok": true, "preview": false, "error": null}
+{"step": 3, "event": "stop", "reason": "repeat_limit"}
+{"step": 0, "event": "case", "name": "two_different_files"}
+{"step": 1, "event": "tool", "tool": "read_file", "call_id": "call_1", "ok": true, "preview": false, "error": null}
+{"step": 2, "event": "tool", "tool": "read_file", "call_id": "call_2", "ok": false, "preview": false, "error": "file_not_found"}
+{"step": 3, "event": "stop", "reason": "final"}

@@ -1,0 +1,9 @@
+{"step": 1, "event": "request", "messages": 1}
+{"step": 1, "event": "response", "status": 200}
+{"step": 1, "event": "tool", "tool": "read_file", "call_id": "call-b2ad31d6-36aa-41d6-a279-01801956264e", "ok": true, "preview": true, "error": null}
+{"step": 2, "event": "request", "messages": 3}
+{"step": 2, "event": "response", "status": 200}
+{"step": 2, "event": "tool", "tool": "read_file", "call_id": "call-54ec1ed6-4c1a-4f5c-8bd4-eff9e854d5c8", "ok": true, "preview": true, "error": null}
+{"step": 3, "event": "request", "messages": 5}
+{"step": 3, "event": "response", "status": 200}
+{"step": 3, "event": "stop", "reason": "final"}

@@ -11,6 +11,9 @@ MAX_STEPS = int(os.getenv("MAX_STEPS", "6"))
 TIMEOUT = int(os.getenv("TIMEOUT", "60"))
 if MAX_STEPS < 1 or TIMEOUT < 1:
     raise ValueError("MAX_STEPS and TIMEOUT must be positive")
+MAX_REPEAT = int(os.getenv("MAX_REPEAT", "2"))
+if MAX_REPEAT < 1:
+    raise ValueError("MAX_REPEAT must be positive")
 
 HTTP_GET_SCHEMA = {
     "type": "function",
@@ -143,6 +146,7 @@ def call_model(messages, stream, step):
 
 def run(task, stream, dry_run=False):
     messages = [{"role": "user", "content": task}]
+    seen = {}
 
     for step in range(1, MAX_STEPS + 1):
         before = len(messages)
@@ -162,6 +166,15 @@ def run(task, stream, dry_run=False):
         messages.append(message)
         for call in calls:
             name = call["function"]["name"]
+            try:
+                key = (name, json.dumps(json.loads(call["function"]["arguments"]), sort_keys=True))
+            except (ValueError, TypeError):
+                key = (name, str(call["function"]["arguments"]))
+            seen[key] = seen.get(key, 0) + 1
+            if seen[key] > MAX_REPEAT:
+                record(stream, step, "stop", reason="repeat_limit")
+                print(f"step {step} stop  repeat_limit  {name}")
+                return None
             result = guarded(name, call["function"]["arguments"], dry_run)
             record(stream, step, "tool", tool=name, call_id=call["id"],
                    ok=result["ok"], preview=result.get("result", {}).get("preview", False),
@@ -184,5 +197,11 @@ def run(task, stream, dry_run=False):
 
 
 if __name__ == "__main__":
-    with open("harness_trace.jsonl", "w", encoding="utf-8") as stream:
-        run("先讀 notes.txt；讀不到就抓 https://example.com/，並說明兩次結果的差別。", stream)
+    import argparse
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("task")
+    parser.add_argument("--dry-run", action="store_true")
+    args = parser.parse_args()
+    with open("demo.jsonl", "w", encoding="utf-8") as stream:
+        run(args.task, stream, dry_run=args.dry_run)
