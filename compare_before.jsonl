@@ -1,0 +1,6 @@
+{"step": 1, "event": "tool", "tool": "read_file", "call_id": "call_1", "ok": true, "preview": false, "error": null}
+{"step": 2, "event": "tool", "tool": "read_file", "call_id": "call_2", "ok": true, "preview": false, "error": null}
+{"step": 3, "event": "tool", "tool": "read_file", "call_id": "call_3", "ok": true, "preview": false, "error": null}
+{"step": 4, "event": "tool", "tool": "read_file", "call_id": "call_4", "ok": true, "preview": false, "error": null}
+{"step": 5, "event": "tool", "tool": "read_file", "call_id": "call_5", "ok": true, "preview": false, "error": null}
+{"step": 6, "event": "stop", "reason": "final"}

@@ -27,6 +27,8 @@ Debian/Ubuntu 若建立虛擬環境失敗,先執行 `sudo apt install python3-ve
 | preview.jsonl | `--dry-run` 的紀錄 |
 | demo.jsonl | 完整任務的紀錄 |
 | repeat_trace.jsonl | 重複限制測試的紀錄 |
+| week6_compare.py | 修改前後比較腳本 |
+| compare_before.jsonl、compare_after.jsonl | 修改前後的紀錄 |
 
 ## 六週功能對照
 | 週 | 功能 | 在哪裡看 |
@@ -80,3 +82,16 @@ MAX_STEPS、TIMEOUT、MAX_REPEAT 必須是正整數。
 ## AI 協作說明
 
 我使用 Claude 協助:解釋各週概念、產生護欄與 harness 修改的程式草稿、排查 git 與 API 逾時問題、整理 README 架構。我自己驗證的方式:執行 week5_guard.py 的四筆固定測試並對照預期結果;用替身模型測試 timeout 與重複限制;用真實模型跑示範任務並逐行對照 demo.jsonl;提交前用自己的金鑰字串搜尋整個工作目錄與 git 歷史。
+
+## 修改前後比較（同一個任務）
+任務：模型連續要求讀 `notes.txt`（用替身模型固定劇本，可離線重現）。
+
+    python3 week6_compare.py before 999   # 修改前：實質上沒有限制
+    python3 week6_compare.py after 2      # 修改後：MAX_REPEAT=2
+
+| 紀錄 | 結果 |
+|---|---|
+| compare_before.jsonl | 同一份檔被讀 5 次，最後 `stop` / `final` |
+| compare_after.jsonl | 讀 2 次後，第 3 步出現 `stop` / `repeat_limit`，第三次沒有執行 |
+
+**差異證據**：`compare_after.jsonl` 的 `{"event": "stop", "reason": "repeat_limit"}` 那一筆。
