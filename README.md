@@ -4,6 +4,8 @@
 
 ## 啟動
 
+Debian/Ubuntu 若建立虛擬環境失敗,先執行 `sudo apt install python3-venv`。
+
     python3 -m venv .venv && source .venv/bin/activate
     pip install -r requirements.txt
     read -rs -p "NVIDIA_API_KEY: " NVIDIA_API_KEY; echo; export NVIDIA_API_KEY
